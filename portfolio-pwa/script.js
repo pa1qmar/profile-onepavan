@@ -150,8 +150,9 @@
   /* ---------- Typewriter ---------- */
   const tw = $('#typewriter');
   if (tw) {
-    const roles = ['MuleSoft Integration Architect', 'Senior Java Engineer', 'API-Led Specialist',
-      'Cloud Integration Lead', 'Spring Boot Developer', 'Solution Architect'];
+    const roles = ['Integration & Solution Architect', 'MuleSoft Certified Integration Architect',
+      'Claude Certified Architect', 'API-Led Connectivity Specialist', 'AI Integration & MCP Builder',
+      'Java & Spring Boot Engineer'];
     if (reduceMotion) {
       tw.textContent = roles[0];
     } else {

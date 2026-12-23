@@ -453,3 +453,17 @@ body { background: var(--bg); transition: background-color .4s, color .4s; }
   .js .hero-title .w, .hero-sub { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
   .reveal { filter: none; }
 }
+
+/* v3: resume-driven additions */
+.stat-num[data-plus="false"]::after { content: ''; }
+.cert-group { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--text-mute); font-weight: 600; margin: 0 0 18px; display: flex; align-items: center; gap: 14px; }
+.cert-group::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.certs-grid + .cert-group { margin-top: 44px; }
+.certs-ai { grid-template-columns: repeat(4, 1fr); }
+.certs-ai .badge { width: 60px; height: 60px; font-size: .78rem; }
+.cert-featured { border-color: rgba(124,92,255,.45); background: linear-gradient(160deg, rgba(124,92,255,.14), rgba(76,201,240,.06)); }
+.cert-featured::after { opacity: 1; }
+.cert-note { text-align: center; margin-top: 28px; font-size: .88rem; color: var(--text-mute); }
+.cert-note a { color: var(--primary-2); }
+@media (max-width: 1024px) { .certs-ai { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .certs-ai { grid-template-columns: 1fr; } }
