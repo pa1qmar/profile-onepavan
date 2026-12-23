@@ -266,7 +266,7 @@ function handleSubmit(event) {
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none)').matches;
-  const EMAIL = 'connect@onepavan.com';
+  const EMAIL = 'pavan@onepavan.com';
   const LINKEDIN = 'https://www.linkedin.com/in/pavan-banala/';
 
   // Safety net: reveal the hero even if `load` is slow (e.g. blocked fonts)
