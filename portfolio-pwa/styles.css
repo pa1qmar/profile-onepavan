@@ -231,7 +231,7 @@ img { max-width: 100%; display: block; }
 .tl-card li::before { content: '✦'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: 2px; }
 
 /* Certs */
-.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
 .cert-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .badge { width: 76px; height: 76px; border-radius: 50%; background: var(--gradient); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: .9rem; color: #fff; margin-bottom: 12px; box-shadow: 0 0 0 6px rgba(124,92,255,.12), 0 10px 30px rgba(124,92,255,.35); }
 .cert-card h3 { font-size: 1.05rem; line-height: 1.35; }

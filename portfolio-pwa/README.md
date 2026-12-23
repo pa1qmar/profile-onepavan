@@ -32,8 +32,9 @@ npx serve .
 
 ## What's filled in vs. what still needs your input
 
-Already filled in: name, branding, email, headline and bio, skills, project write-ups, role
-titles and achievements, certification names, and the current employer (Cognizant).
+Already filled in from the resume: name, branding, email, bio, location (India), the full work history
+(Cognizant, Infosys, Siemens, CSC), project write-ups, certifications and education, and the LinkedIn link.
+The phone number is deliberately left off the public site.
 
 These literal `[BRACKET]` placeholders still need replacing (search the repo for `[`):
 
@@ -41,13 +42,6 @@ These literal `[BRACKET]` placeholders still need replacing (search the repo for
 |---|---|---|
 | `[RESUME_LINK]` | Hero "Download CV" | URL/path to your CV PDF |
 | `[YOUR_PHOTO]` | About | Swap the placeholder div for `<img src="assets/profile.jpg">` |
-| `[CITY, COUNTRY]` | About, Experience, Contact | e.g. Hyderabad, India |
-| `[YEAR_JOINED]` | Experience (Cognizant) | Year you joined |
-| `[YEAR]` | Experience dates, certifications | Years |
-| `[COMPANY_NAME]` | Experience (previous roles) | Employer names |
-| `[ID]` | Certifications | Credential IDs |
-| `[UNIVERSITY_NAME]`, `[GRADUATION_YEAR]`, `[CGPA / %]` | Education card | Your degree details |
-| `[+91-XXXXX-XXXXX]` | Contact | Phone number |
 | `[SCREENSHOT_PLACEHOLDER]` | Project cards | Screenshots / architecture images |
 | `[PROJECT_N_URL]`, `[PROJECT_N_LIVE_URL]`, `[PROJECT_N_REPO_URL]` | Project cards | Case study / diagram links |
 | `[GITHUB_URL]`, `[TWITTER_URL]`, `[STACKOVERFLOW_URL]` | Contact, footer | Social profiles (LinkedIn is already set) |
