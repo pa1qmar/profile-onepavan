@@ -9,7 +9,10 @@
 
   /* ---------- Loader ---------- */
   window.addEventListener('load', () => {
-    setTimeout(() => $('#loader')?.classList.add('hidden'), 800);
+    setTimeout(() => {
+      $('#loader')?.classList.add('hidden');
+      document.documentElement.classList.add('is-ready');
+    }, 800);
   });
 
   /* ---------- Year ---------- */
@@ -251,3 +254,157 @@ function handleSubmit(event) {
   form.reset();
   setTimeout(() => { note.textContent = ''; }, 5000);
 }
+
+/* =====================================================================
+   v2 motion & UX layer
+   ===================================================================== */
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  const EMAIL = 'pavankumar.banala@cognizant.com';
+  const LINKEDIN = 'https://www.linkedin.com/in/pavan-banala/';
+
+  // Safety net: reveal the hero even if `load` is slow (e.g. blocked fonts)
+  setTimeout(() => { root.classList.add('is-ready'); $('#loader')?.classList.add('hidden'); }, 4000);
+
+  /* ---------- Toast ---------- */
+  const toastEl = $('#toast');
+  let toastTimer;
+  const toast = msg => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  };
+
+  /* ---------- Scroll progress + timeline fill (one rAF-throttled handler) ---------- */
+  const timeline = $('.timeline');
+  const tlItems = $$('.tl-item');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    root.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const anchor = innerHeight * 0.6;
+      const prog = Math.min(1, Math.max(0, (anchor - r.top) / r.height));
+      timeline.style.setProperty('--tl', prog.toFixed(4));
+      tlItems.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 30 < anchor));
+    }
+  };
+  const requestTick = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener('scroll', requestTick, { passive: true });
+  addEventListener('resize', requestTick);
+  onScroll();
+
+  /* ---------- Magnetic buttons ---------- */
+  if (!isTouch && !reduceMotion) {
+    $$('.magnetic, .nav-cta, .to-top, .icon-btn').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        el.style.transition = 'transform .15s ease-out';
+        el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)';
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- Theme toggle with circular View Transition ---------- */
+  const themeMeta = $('meta[name="theme-color"]');
+  const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+  const syncMeta = () => themeMeta?.setAttribute('content', currentTheme() === 'light' ? '#f5f5fb' : '#0a0a0f');
+  syncMeta();
+  const setTheme = (next, x = innerWidth / 2, y = 0) => {
+    const apply = () => {
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+      syncMeta();
+    };
+    if (!document.startViewTransition || reduceMotion) return apply();
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => {
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+  };
+  const toggleTheme = (x, y) => setTheme(currentTheme() === 'light' ? 'dark' : 'light', x, y);
+  $('#theme-toggle')?.addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    toggleTheme(r.left + r.width / 2, r.top + r.height / 2);
+  });
+
+  /* ---------- Command palette (Ctrl/Cmd + K, or "/") ---------- */
+  const dlg = $('#cmdk'), input = $('#cmdk-input'), list = $('#cmdk-list');
+  if (dlg && input && list) {
+    const go = id => () => document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const commands = [
+      { label: 'Home', hint: 'section', run: go('home') },
+      { label: 'About me', hint: 'section', run: go('about') },
+      { label: 'Skills & expertise', hint: 'section', run: go('skills') },
+      { label: 'Featured projects', hint: 'section', run: go('projects') },
+      { label: 'Work experience', hint: 'section', run: go('experience') },
+      { label: 'Certifications & education', hint: 'section', run: go('certs') },
+      { label: 'Contact', hint: 'section', run: go('contact') },
+      { label: 'Copy email address', hint: 'action', run: () => (navigator.clipboard ? navigator.clipboard.writeText(EMAIL).then(() => toast('Email copied to clipboard'), () => toast(EMAIL)) : toast(EMAIL)) },
+      { label: 'Send an email', hint: 'action', run: () => { location.href = 'mailto:' + EMAIL; } },
+      { label: 'Open LinkedIn profile', hint: 'link', run: () => window.open(LINKEDIN, '_blank', 'noopener') },
+      { label: 'Toggle light / dark theme', hint: 'action', run: () => toggleTheme() },
+    ];
+    let filtered = commands, active = 0;
+    const run = i => { const c = filtered[i]; if (!c) return; dlg.close(); setTimeout(c.run, 60); };
+    const render = () => {
+      list.textContent = '';
+      if (!filtered.length) {
+        const li = document.createElement('li'); li.className = 'cmdk-empty'; li.textContent = 'No matches'; list.append(li);
+        return;
+      }
+      filtered.forEach((c, i) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(i === active));
+        li.textContent = c.label;
+        const sm = document.createElement('small'); sm.textContent = c.hint; li.append(sm);
+        li.addEventListener('mousemove', () => { if (active !== i) { active = i; render(); } });
+        li.addEventListener('click', () => run(i));
+        list.append(li);
+      });
+      list.children[active]?.scrollIntoView({ block: 'nearest' });
+    };
+    const open = () => {
+      if (dlg.open) return;
+      input.value = ''; filtered = commands; active = 0; render();
+      dlg.showModal(); input.focus();
+    };
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      filtered = commands.filter(c => c.label.toLowerCase().includes(q) || c.hint.includes(q));
+      active = 0; render();
+    });
+    input.addEventListener('keydown', e => {
+      const n = Math.max(filtered.length, 1);
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % n; render(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + n) % n; render(); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(active); }
+    });
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    $('#cmdk-btn')?.addEventListener('click', open);
+    document.addEventListener('keydown', e => {
+      const typing = /input|textarea/i.test(document.activeElement?.tagName || '');
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+      else if (e.key === '/' && !dlg.open && !typing) { e.preventDefault(); open(); }
+    });
+  }
+})();

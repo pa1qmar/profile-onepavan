@@ -50,7 +50,7 @@ These literal `[BRACKET]` placeholders still need replacing (search the repo for
 | `[+91-XXXXX-XXXXX]` | Contact | Phone number |
 | `[SCREENSHOT_PLACEHOLDER]` | Project cards | Screenshots / architecture images |
 | `[PROJECT_N_URL]`, `[PROJECT_N_LIVE_URL]`, `[PROJECT_N_REPO_URL]` | Project cards | Case study / diagram links |
-| `[GITHUB_URL]`, `[LINKEDIN_URL]`, `[TWITTER_URL]`, `[STACKOVERFLOW_URL]` | Contact, footer | Social profiles |
+| `[GITHUB_URL]`, `[TWITTER_URL]`, `[STACKOVERFLOW_URL]` | Contact, footer | Social profiles (LinkedIn is already set) |
 | `[GITHUB_PROFILE_URL]` | Below projects grid | GitHub profile |
 
 **Icons:** `manifest.json` lists `icons/icon-192.png` and `icons/icon-512.png`, but neither file
@@ -79,6 +79,22 @@ and resets the form. The code comment above it shows how to connect Formspree or
   - Interactive elements are keyboard-reachable, with visible focus rings.
   - Icon-only controls have `aria-label`s.
   - The custom cursor is off on touch devices (`hover: none`).
+
+## Motion & UX features
+
+- **Aurora gradient mesh:** three blurred colour fields drift slowly behind the particle canvas.
+- **Scroll progress bar** across the top of the page.
+- **Kinetic headline:** the hero name rises word by word out of a blur once the loader lifts.
+- **Blur-in reveals** for every section as it scrolls into view.
+- **Tech marquee:** an endless strip of the core stack under the hero. It pauses on hover.
+- **Bento skills grid:** wide and narrow cards alternate.
+- **Animated conic borders** circle each card on hover.
+- **Magnetic buttons** lean toward the cursor.
+- **Timeline fill:** the Experience spine fills as you scroll, and each dot lights up as you reach it.
+- **Light / dark theme:** the toggle in the nav reveals the new theme as a growing circle (View Transitions API). The choice is remembered.
+- **Command palette:** press `Ctrl/⌘ K` or `/` to jump to a section, copy the email, open LinkedIn or switch theme.
+
+All of it is plain CSS and JavaScript. `prefers-reduced-motion` turns the motion off, and touch devices skip the hover-only effects.
 
 ## Deploy
 
