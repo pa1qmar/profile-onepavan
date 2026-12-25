@@ -1,5 +1,5 @@
 /* OnePavan service worker */
-const CACHE = 'portfolio-v3';
+const CACHE = 'portfolio-v4';
 const ASSETS = ['./', './index.html', './styles.css', './script.js', './manifest.json', './icons/icon.svg'];
 
 self.addEventListener('install', event => {

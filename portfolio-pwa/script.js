@@ -235,25 +235,32 @@
 })();
 
 /* ---------- Contact form (global: referenced by onsubmit) ----------
- * This is a front-end stub. To actually deliver messages, wire it up, e.g.:
- *
- *   // Formspree: create a form at https://formspree.io and use its endpoint
- *   await fetch('https://formspree.io/f/YOUR_FORM_ID', {
- *     method: 'POST',
- *     headers: { Accept: 'application/json' },
- *     body: new FormData(form)
- *   });
- *
- *   // EmailJS: include the EmailJS SDK, then
- *   // emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form, 'YOUR_PUBLIC_KEY');
+ * Sent to Netlify Forms. The form in index.html carries data-netlify="true",
+ * so Netlify registers it at deploy time and stores each submission; email
+ * notifications are set in Netlify under Forms > Submission notifications.
  */
-function handleSubmit(event) {
+async function handleSubmit(event) {
   event.preventDefault();
   const form = event.target;
   const note = document.getElementById('form-note');
-  note.textContent = "Thanks! Message sent — I'll respond within 24 hours.";
-  form.reset();
-  setTimeout(() => { note.textContent = ''; }, 5000);
+  const button = form.querySelector('button[type="submit"]');
+  if (button) button.disabled = true;
+  note.textContent = 'Sending...';
+  try {
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    note.textContent = "Thanks! Message sent. I'll respond within 24 hours.";
+    form.reset();
+    setTimeout(() => { note.textContent = ''; }, 6000);
+  } catch (err) {
+    note.textContent = "Sorry, that didn't send. Please email pavan@onepavan.com instead.";
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 
 /* =====================================================================
