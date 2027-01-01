@@ -1,6 +1,12 @@
 /* OnePavan service worker */
-const CACHE = 'portfolio-v4';
-const ASSETS = ['./', './index.html', './styles.css', './script.js', './manifest.json', './icons/icon.svg'];
+// Bump VERSION on every release, together with the ?v= values in index.html
+const VERSION = '5';
+const CACHE = 'portfolio-v' + VERSION;
+const ASSETS = [
+  './', './index.html', './manifest.json',
+  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
+  ...['tokens.css', 'base.css', 'styles.css', 'vendor/hairline-kernel.js', 'figure.js', 'script.js'].map(f => './' + f + '?v=' + VERSION)
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

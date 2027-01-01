@@ -1,19 +1,23 @@
 # OnePavan — Portfolio PWA
 
-A single-page, installable Progressive Web App portfolio for **Pavan Kumar Banala**, Senior
-Integration Architect & Java Technology Leader (18 years in IT, 8 on the MuleSoft Anypoint Platform).
+A single-page, installable Progressive Web App portfolio for **Pavan Kumar Banala**, Integration &
+Solution Architect (18+ years of enterprise delivery, 9+ on the MuleSoft Anypoint Platform).
 
 It's hand-written HTML, CSS and JavaScript, with no framework, build step or npm dependencies.
-It has a dark theme, pure-CSS 3D effects, a canvas particle background, and offline support.
+It looks like an architect's blueprint, with a white "whiteprint" light theme, and works offline.
 
 ```
 portfolio-pwa/
   index.html      # markup for all sections
-  styles.css      # design tokens, layout, 3D effects, responsive + reduced-motion rules
-  script.js       # particles, cursor, nav, reveal, tilt, typewriter, counters, install, SW registration
+  tokens.css      # colours, type, spacing and motion values for both themes
+  base.css        # resets and shared defaults
+  styles.css      # page layout, components, responsive and reduced-motion rules
+  script.js       # nav, form, theme toggle, command menu, install, SW registration
+  figure.js       # the hero drawing
+  vendor/         # Hairline engine used by figure.js (MIT)
   manifest.json   # web app manifest
   sw.js           # service worker (offline caching)
-  icons/icon.svg  # app icon / favicon
+  icons/          # app icon as SVG, 192px and 512px PNG
 ```
 
 ## Quick start
@@ -36,59 +40,49 @@ Already filled in from the resume: name, branding, email, bio, location (India),
 (Cognizant, Infosys, Siemens, CSC), project write-ups, certifications and education, and the LinkedIn link.
 The phone number is deliberately left off the public site.
 
-These literal `[BRACKET]` placeholders still need replacing (search the repo for `[`):
+Links that still hold a `[BRACKET]` placeholder are in the markup but carry the `hidden` attribute,
+so visitors never see a dead link. Replace the placeholder, then remove `hidden`:
 
 | Placeholder | Where | Replace with |
 |---|---|---|
 | `[RESUME_LINK]` | Hero "Download CV" | URL/path to your CV PDF |
-| `[YOUR_PHOTO]` | About | Swap the placeholder div for `<img src="assets/profile.jpg">` |
-| `[SCREENSHOT_PLACEHOLDER]` | Project cards | Screenshots / architecture images |
+| `[YOUR_PHOTO]` | About (a comment marks the spot) | `<img src="assets/profile.jpg" alt="Pavan Kumar Banala">` |
 | `[PROJECT_N_URL]`, `[PROJECT_N_LIVE_URL]`, `[PROJECT_N_REPO_URL]` | Project cards | Case study / diagram links |
 | `[GITHUB_URL]`, `[TWITTER_URL]`, `[STACKOVERFLOW_URL]` | Contact, footer | Social profiles (LinkedIn is already set) |
 | `[GITHUB_PROFILE_URL]` | Below projects grid | GitHub profile |
 
-**Icons:** `manifest.json` lists `icons/icon-192.png` and `icons/icon-512.png`, but neither file
-exists yet. Export them from `icons/icon.svg` (or your own brand art). You can also remove those
-two entries, because the SVG icon already covers every size.
+**Icons:** the PNGs in `icons/` are exported from `icons/icon.svg`. Export them again if you change it.
 
-**Contact form:** `handleSubmit()` in `script.js` is a front-end stub. It shows a success note
-and resets the form. The code comment above it shows how to connect Formspree or EmailJS.
+**Contact form:** `handleSubmit()` in `script.js` posts to Netlify Forms, which registers the form at
+deploy time. Set email alerts in Netlify under Forms > Submission notifications.
 
 ## Architecture notes
 
 - **No framework.** Everything is plain DOM APIs and lives in one IIFE (`handleSubmit` is
   global because the form's `onsubmit` attribute calls it).
-- **Pure-CSS 3D.** The hero cube, loader cube, orbit rings and flipping social buttons use
-  `transform-style: preserve-3d`. Card tilt is computed in JS on `mousemove`, which also sets
-  `--mx`/`--my` for the radial hover glow.
-- **Canvas particles.** Up to 80 particles (`min(80, w·h/18000)`) with linking lines inside
-  130px and mouse repulsion inside 140px. The canvas respects DPR, capped at 2.
+- **Themes.** Every colour is a token in `tokens.css`. The light theme overrides the same tokens under
+  `[data-theme="light"]`, and the hero drawing takes its line colours from them too. If you change
+  `--color-paper`, also update `theme-color` in `index.html` and `script.js`, and the colours in `manifest.json`.
+- **Hero drawing.** `figure.js` draws three decks (systems, integration, AI agents) as SVG. The deck
+  under the pointer, or whose caption is hovered, focused or tapped, opens.
 - **PWA caching.**
   - The app shell is precached on install.
   - Navigations are **network-first**, falling back to the cache and then `index.html` when offline.
   - All other GET requests are **cache-first**. Only 200, non-opaque responses are cached.
-  - Bump `CACHE` in `sw.js` (`portfolio-v1` → `v2`) after changing assets.
+  - After changing any asset, bump `VERSION` in `sw.js` and every `?v=` in `index.html` to the same number.
+    Without that, returning visitors get the new page with their old cached files. Add new files to `ASSETS`.
 - **Accessibility.**
-  - `prefers-reduced-motion` turns off the cube, orbit, particle drift and typewriter animations.
+  - `prefers-reduced-motion` turns motion off. All text is readable with JavaScript off.
   - Interactive elements are keyboard-reachable, with visible focus rings.
   - Icon-only controls have `aria-label`s.
-  - The custom cursor is off on touch devices (`hover: none`).
+  - Text contrast is at least 4.5:1 in both themes.
 
-## Motion & UX features
+## Features
 
-- **Aurora gradient mesh:** three blurred colour fields drift slowly behind the particle canvas.
-- **Scroll progress bar** across the top of the page.
-- **Kinetic headline:** the hero name rises word by word out of a blur once the loader lifts.
-- **Blur-in reveals** for every section as it scrolls into view.
-- **Tech marquee:** an endless strip of the core stack under the hero. It pauses on hover.
-- **Bento skills grid:** wide and narrow cards alternate.
-- **Animated conic borders** circle each card on hover.
-- **Magnetic buttons** lean toward the cursor.
-- **Timeline fill:** the Experience spine fills as you scroll, and each dot lights up as you reach it.
-- **Light / dark theme:** the toggle in the nav reveals the new theme as a growing circle (View Transitions API). The choice is remembered.
-- **Command palette:** press `Ctrl/⌘ K` or `/` to jump to a section, copy the email, open LinkedIn or switch theme.
-
-All of it is plain CSS and JavaScript. `prefers-reduced-motion` turns the motion off, and touch devices skip the hover-only effects.
+- **Career scale:** the line under the hero is drawn to scale, one unit per month, from the dates in Experience.
+  Update the `--m` values in `index.html` when a role changes.
+- **Light / dark theme:** the toggle is in the nav, and the choice is remembered.
+- **Command menu:** press `Ctrl/⌘ K` or `/` to jump to a section, copy the email, open LinkedIn or switch theme.
 
 ## Deploy
 
