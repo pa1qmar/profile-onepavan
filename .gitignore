@@ -9,3 +9,6 @@ Thumbs.db
 
 # Local Netlify folder
 .netlify
+
+# Hallmark design-tool records and screenshots
+.hallmark/

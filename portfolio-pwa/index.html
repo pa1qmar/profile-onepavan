@@ -3,391 +3,359 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>PAVAN BANALA · Integration &amp; Solution Architect</title>
-  <meta name="description" content="Pavan Kumar Banala — Integration &amp; Solution Architect. 18+ years of enterprise delivery, 9+ on MuleSoft Anypoint Platform, now building AI integrations with MCP and the Claude API.">
-  <meta name="theme-color" content="#0a0a0f">
+  <title>Pavan Banala, Integration &amp; Solution Architect</title>
+  <meta name="description" content="Pavan Kumar Banala, Integration &amp; Solution Architect. 18+ years of enterprise delivery, 9+ on MuleSoft Anypoint Platform, now building AI integrations with MCP and the Claude API.">
+  <meta name="theme-color" content="#0d3970">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="OnePavan">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <script>
-    // Apply the saved theme before first paint (no flash) and flag JS for motion-only styles
+    // Apply the saved theme before first paint, so the page never flashes the wrong sheet
     (function () {
       var d = document.documentElement; d.classList.add('js');
       try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <!-- ?v= must match VERSION in sw.js, so returning visitors never get old files with new markup -->
+  <link rel="stylesheet" href="tokens.css?v=5">
+  <link rel="stylesheet" href="base.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
+  <a class="skip" href="#about">Skip to content</a>
 
-  <!-- Loader -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-cube">
-      <span class="lf f1"></span><span class="lf f2"></span><span class="lf f3"></span>
-      <span class="lf f4"></span><span class="lf f5"></span><span class="lf f6"></span>
-    </div>
-    <p class="loader-text">LOADING PORTFOLIO<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
-  </div>
-
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-
-  <!-- Nav -->
   <header class="nav" id="nav">
-    <a href="#home" class="logo" aria-label="OnePavan home"><span class="br">&lt;</span><span class="logo-name">OnePavan</span> <span class="br">/&gt;</span></a>
-    <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="#home" class="nav-link active">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#certs" class="nav-link">Certifications</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
-    <div class="nav-tools">
-      <button class="icon-btn cmdk-btn" id="cmdk-btn" aria-label="Open command menu" title="Command menu (Ctrl/⌘ K)"><kbd>⌘K</kbd></button>
-      <button class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
+    <div class="container nav__in">
+      <a href="#home" class="logo" aria-label="OnePavan home"><span aria-hidden="true">&lt;</span>OnePavan<span aria-hidden="true">/&gt;</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#certs" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" class="tool" id="cmdk-btn" aria-label="Open command menu" aria-haspopup="dialog"><kbd id="cmdk-key">Ctrl&nbsp;K</kbd></button>
+        <button type="button" class="tool" id="theme-toggle" aria-label="Toggle light and dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="#contact" class="btn nav-cta">Let’s talk</a>
+        <button type="button" class="tool hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      </div>
     </div>
-    <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </header>
 
   <main>
-    <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero-left">
-        <span class="status-pill reveal"><span class="pulse"></span>Available for new opportunities</span>
-        <h1 class="hero-title"><span class="w" style="--i:0">Hi,</span> <span class="w" style="--i:1">I'm</span> <span class="w grad" style="--i:2">PAVAN</span> <span class="w grad" style="--i:3">KUMAR</span> <span class="w grad" style="--i:4">BANALA</span>
-          <span class="hero-sub">A <span class="typewriter" id="typewriter"></span><span class="caret">|</span></span>
-        </h1>
-        <p class="hero-tagline reveal">MuleSoft Certified Integration Architect and Claude Certified Architect with 18+ years delivering scalable enterprise solutions for Fortune 500 clients in healthcare, retail and banking — 9+ of them on MuleSoft Anypoint Platform. I architect API-led connectivity across Salesforce, SAP and legacy systems, and now bring AI into the integration layer with MCP, the Claude API and agentic workflows.</p>
-        <div class="hero-btns reveal">
-          <a href="#projects" class="btn btn-primary magnetic">View My Work <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="[RESUME_LINK]" class="btn btn-secondary magnetic" download>Download CV</a>
-        </div>
-        <div class="stats reveal">
-          <div class="stat"><span class="stat-num" data-target="18">0</span><span class="stat-label">Years Experience</span></div>
-          <div class="stat"><span class="stat-num" data-target="9">0</span><span class="stat-label">Years on MuleSoft</span></div>
-          <div class="stat"><span class="stat-num" data-target="11" data-plus="false">0</span><span class="stat-label">Certifications</span></div>
-        </div>
-      </div>
-      <div class="hero-right" aria-hidden="true">
-        <div class="scene">
-          <div class="orbit o1"><i></i></div>
-          <div class="orbit o2"><i></i></div>
-          <div class="orbit o3"><i></i></div>
-          <div class="cube-float">
-            <div class="cube">
-              <div class="face front"><svg viewBox="0 0 24 24"><path d="M8 17c-2 1 1 2 4 2s6-1 4-2M7 14c-2 1 2 2 5 2s7-1 5-2M10 3c3 3-3 4 0 7M14 5c2 2-2 3 0 5M18 13h1a2 2 0 010 4h-1"/></svg>Java</div>
-              <div class="face back"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 15V9l5 5 5-5v6"/></svg>MuleSoft</div>
-              <div class="face right"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI · MCP</div>
-              <div class="face left"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>APIs</div>
-              <div class="face top"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Architect</div>
-              <div class="face bottom"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 11-7.4 5M4 4v5h5"/></svg>DevOps</div>
-            </div>
+      <div class="container hero__in">
+        <div class="hero__text">
+          <h1>Hi, I’m Pavan Kumar Banala</h1>
+          <p class="lead">Integration &amp; Solution Architect for Salesforce, SAP and legacy systems, now bringing AI into the integration layer.</p>
+          <div class="hero__acts">
+            <a href="#projects" class="btn btn--primary">View my work</a>
+            <!-- Hidden until the CV is uploaded. Replace [RESUME_LINK], then remove `hidden`. -->
+            <a href="[RESUME_LINK]" class="btn" download hidden>Download CV</a>
           </div>
+          <p class="hero__status">Available for new opportunities</p>
         </div>
-        <a href="#about" class="scroll-cue"><span class="mouse"><span class="wheel"></span></span>Scroll to explore</a>
+        <figure class="fig hero__fig">
+          <div class="stage" id="stack" role="img" aria-label="An isometric drawing of three connected decks: enterprise systems at the base, the integration layer in the middle and AI agents on top."></div>
+          <figcaption class="decks">
+            <button type="button" class="deck" data-deck="0"><b>Systems</b><span>Salesforce, SAP, legacy</span></button>
+            <button type="button" class="deck" data-deck="1"><b>Integration</b><span>MuleSoft Anypoint</span></button>
+            <button type="button" class="deck" data-deck="2"><b>AI agents</b><span>MCP, Claude API</span></button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- TECH MARQUEE -->
-    <div class="marquee" aria-label="Core technologies">
-      <div class="marquee-track">
-        <span>MuleSoft Anypoint</span><span>Mule 4</span><span>DataWeave</span><span>RAML</span><span>Anypoint Monitoring</span><span>Salesforce CRM</span><span>Salesforce Health Cloud</span><span>SAP ERP</span><span>Model Context Protocol</span><span>Claude API</span><span>Claude Code</span><span>Gemini</span><span>Java 21</span><span>Spring Boot</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Jenkins</span><span>Maven</span><span>GitHub Actions</span><span>Expo</span>
-        <span aria-hidden="true">MuleSoft Anypoint</span><span aria-hidden="true">Mule 4</span><span aria-hidden="true">DataWeave</span><span aria-hidden="true">RAML</span><span aria-hidden="true">Anypoint Monitoring</span><span aria-hidden="true">Salesforce CRM</span><span aria-hidden="true">Salesforce Health Cloud</span><span aria-hidden="true">SAP ERP</span><span aria-hidden="true">Model Context Protocol</span><span aria-hidden="true">Claude API</span><span aria-hidden="true">Claude Code</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">Java 21</span><span aria-hidden="true">Spring Boot</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">MongoDB</span><span aria-hidden="true">Redis</span><span aria-hidden="true">Jenkins</span><span aria-hidden="true">Maven</span><span aria-hidden="true">GitHub Actions</span><span aria-hidden="true">Expo</span>
+    <!-- CAREER SCALE: drawn to scale, one month per unit. Each tick is a start date from Experience, Nov 2007 to Jan 2027 -->
+    <section class="scale" aria-label="Career in figures">
+      <div class="container">
+        <p class="scale__big"><b>18+</b> years experience</p>
+        <div class="dim" aria-hidden="true"></div>
+        <ol class="spans">
+          <li style="--m: 40"><b>Cognizant</b><span>2007</span></li>
+          <li style="--m: 5" class="spans__thin"><b>CSC</b><span>2011</span></li>
+          <li style="--m: 26"><b>Siemens</b><span>2011</span></li>
+          <li style="--m: 111"><b>Infosys</b><span>2013</span></li>
+          <li style="--m: 48"><b>Cognizant</b><span>2023 to now</span></li>
+        </ol>
+        <div class="scale__pair">
+          <p class="scale__mid"><b>11</b> certifications</p>
+          <div>
+            <p class="scale__mid"><b>9+</b> years on MuleSoft</p>
+            <div class="dim" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ABOUT -->
     <section class="section" id="about">
-      <div class="section-head reveal">
-        <span class="sec-num">01</span>
-        <h2>About <span class="grad">Me</span></h2>
-        <p>Two decades of engineering, one mission: make systems talk.</p>
-      </div>
-      <div class="about-grid">
-        <div class="about-photo reveal">
-          <div class="photo-ph"><strong>[YOUR_PHOTO]</strong><span>Replace with your image at /assets/profile.jpg</span></div>
-          <div class="photo-badge"><strong>18+ Years</strong><span>Engineering Excellence</span></div>
+      <div class="container">
+        <div class="head head--split">
+          <h2>About me</h2>
+          <p class="lead">Two decades of engineering, one mission: make systems talk.</p>
         </div>
-        <div class="about-text reveal">
-          <h3>Connecting enterprise systems — and now AI agents — one API at a time</h3>
-          <p>I started my career at Cognizant in 2007 as a Java/J2EE engineer, then built insurance web applications at CSC, telecom provisioning workflows at Siemens, and spent nine years at Infosys as a Technology Lead for a leading global banking client. Today I'm a Technical Architect at Cognizant, owning integration architecture and hands-on delivery for healthcare and retail clients across hybrid cloud and on-premise landscapes.</p>
-          <p>I define integration strategy and API design standards, lead architecture reviews, and architect API-led connectivity across Salesforce CRM, Health Cloud, SAP ERP and legacy systems. In 2026 I went deep on AI integration — Model Context Protocol, the Claude API, Claude Code and agentic workflows — earning seven AI certifications from Anthropic and Google and building PawPulz end to end. My philosophy is simple — <em>design for reuse, build for resilience, document for the next engineer.</em></p>
-          <dl class="info-grid">
-            <div><dt>Name</dt><dd>Pavan Kumar Banala</dd></div>
-            <div><dt>Email</dt><dd><a href="mailto:pavan@onepavan.com">pavan@onepavan.com</a></dd></div>
-            <div><dt>Location</dt><dd>Hyderabad, India</dd></div>
-            <div><dt>Status</dt><dd><span class="pulse"></span> Open to new roles</dd></div>
-          </dl>
-          <div class="chips">
-            <span>MuleSoft Certified Integration Architect</span><span>Claude Certified Architect</span><span>API-Led Connectivity</span><span>Integration Strategy</span><span>Salesforce & SAP</span><span>Model Context Protocol</span><span>Agentic Workflows</span><span>Java / Spring Boot</span>
+        <div class="about">
+          <h3 class="display-s">Connecting enterprise systems, and now AI agents, one API at a time</h3>
+          <!-- To add a photo: <img src="assets/profile.jpg" alt="Pavan Kumar Banala" width="…" height="…"> here. Placeholder was [YOUR_PHOTO]. -->
+          <div class="prose">
+            <p>MuleSoft Certified Integration Architect and Claude Certified Architect with 18+ years delivering scalable enterprise solutions for Fortune 500 clients in healthcare, retail and banking, 9+ of them on MuleSoft Anypoint Platform. I architect API-led connectivity across Salesforce, SAP and legacy systems, and now bring AI into the integration layer with MCP, the Claude API and agentic workflows.</p>
+            <p>I started my career at Cognizant in 2007 as a Java/J2EE engineer, then built insurance web applications at CSC, telecom provisioning workflows at Siemens, and spent nine years at Infosys as a Technology Lead for a leading global banking client. Today I’m a Technical Architect at Cognizant, owning integration architecture and hands-on delivery for healthcare and retail clients across hybrid cloud and on-premise landscapes.</p>
+            <p>I define integration strategy and API design standards, lead architecture reviews, and architect API-led connectivity across Salesforce CRM, Health Cloud, SAP ERP and legacy systems. In 2026 I went deep on AI integration (Model Context Protocol, the Claude API, Claude Code and agentic workflows), earning seven AI certifications from Anthropic and Google and building PawPulz end to end.</p>
           </div>
         </div>
+        <dl class="block">
+          <div><dt>Name</dt><dd>Pavan Kumar Banala</dd></div>
+          <div><dt>Location</dt><dd>Hyderabad, India</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:pavan@onepavan.com">pavan@onepavan.com</a></dd></div>
+          <div><dt>Status</dt><dd>Open to new roles</dd></div>
+          <div class="block__wide"><dt>Roles</dt><dd><ul class="inline"><li>Integration &amp; Solution Architect</li><li>MuleSoft Certified Integration Architect</li><li>Claude Certified Architect</li><li>API-Led Connectivity Specialist</li><li>AI Integration &amp; MCP Builder</li><li>Java &amp; Spring Boot Engineer</li></ul></dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="section-head reveal">
-        <span class="sec-num">02</span>
-        <h2>Skills &amp; <span class="grad">Expertise</span></h2>
-        <p>From API-led integration to AI agents and MCP.</p>
-      </div>
-      <div class="skills-grid bento">
-        <article class="card skill-card tilt reveal">
-          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+    <section class="section band" id="skills">
+      <div class="container">
+        <div class="head">
+          <h2>Skills &amp; expertise</h2>
+          <p class="lead">From API-led integration to AI agents and MCP.</p>
+        </div>
+        <div class="sheet">
+        <article class="sheet__cell">
           <h3>Solution Architecture</h3>
           <p>Setting integration strategy and the standards every API is built to.</p>
-          <ul><li>Integration strategy</li><li>API-led connectivity</li><li>Enterprise integration patterns</li><li>API design standards</li><li>Architecture reviews</li><li>RESTful API design · RAML</li><li>API lifecycle management</li></ul>
+          <ul class="ticks"><li>Integration strategy</li><li>API-led connectivity</li><li>Enterprise integration patterns</li><li>API design standards</li><li>Architecture reviews</li><li>RESTful API design, RAML</li><li>API lifecycle management</li></ul>
         </article>
-        <article class="card skill-card tilt reveal">
-          <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5m0 0l5-6m-5 6l5 6"/></svg></div>
+        <article class="sheet__cell">
           <h3>Integration Platforms</h3>
           <p>Building and running integrations on MuleSoft.</p>
-          <ul><li>MuleSoft Anypoint Platform</li><li>Mule 3.x / 4.x</li><li>DataWeave</li><li>Anypoint Monitoring</li><li>Mule 3 → 4 migration</li></ul>
+          <ul class="ticks"><li>MuleSoft Anypoint Platform</li><li>Mule 3.x and 4.x</li><li>DataWeave</li><li>Anypoint Monitoring</li><li>Mule 3 to 4 migration</li></ul>
         </article>
-        <article class="card skill-card tilt reveal">
-          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.5-10A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/><path d="M9 13h6"/></svg></div>
-          <h3>SaaS & Enterprise Systems</h3>
+        <article class="sheet__cell">
+          <h3>SaaS &amp; Enterprise Systems</h3>
           <p>Connecting the systems the business runs on.</p>
-          <ul><li>Salesforce CRM</li><li>Salesforce Health Cloud</li><li>SAP ERP</li><li>Multiple legacy systems</li><li>Hybrid cloud & on-premise</li></ul>
+          <ul class="ticks"><li>Salesforce CRM</li><li>Salesforce Health Cloud</li><li>SAP ERP</li><li>Multiple legacy systems</li><li>Hybrid cloud &amp; on-premise</li></ul>
         </article>
-        <article class="card skill-card tilt reveal">
-          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <article class="sheet__cell">
           <h3>AI Integration</h3>
           <p>Bringing LLMs and agents into the enterprise integration layer.</p>
-          <ul><li>Model Context Protocol (MCP)</li><li>Claude API · Claude Code</li><li>Subagents & agentic workflows</li><li>Custom Claude Agent Skills</li><li>Gemini</li><li>MCP workflow with Ollama · CrewAI</li><li>Learning: Salesforce Agentforce</li></ul>
+          <ul class="ticks"><li>Model Context Protocol (MCP)</li><li>Claude API, Claude Code</li><li>Subagents &amp; agentic workflows</li><li>Custom Claude Agent Skills</li><li>Gemini</li><li>MCP workflow with Ollama, CrewAI</li><li>Learning: Salesforce Agentforce</li></ul>
         </article>
-        <article class="card skill-card tilt reveal">
-          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 8h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM17 9h1a2 2 0 010 4h-1M9 2v3M12 2v3M15 2v3M4 21h16"/></svg></div>
-          <h3>Java & Back End</h3>
+        <article class="sheet__cell">
+          <h3>Java &amp; Back End</h3>
           <p>The JVM foundation under nearly two decades of delivery.</p>
-          <ul><li>Core Java · J2EE</li><li>Spring Boot</li><li>Spring Framework</li><li>SQL</li><li>Java 21</li></ul>
+          <ul class="ticks"><li>Core Java, J2EE</li><li>Spring Boot</li><li>Spring Framework</li><li>SQL</li><li>Java 21</li></ul>
         </article>
-        <article class="card skill-card tilt reveal">
-          <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6.5 6.5 0 013.5 6"/></svg></div>
-          <h3>Delivery & Domains</h3>
+        <article class="sheet__cell">
+          <h3>Delivery &amp; Domains</h3>
           <p>Leading cross-functional teams from design to production support.</p>
-          <ul><li>Agile delivery</li><li>CI/CD for integration assets</li><li>Jenkins · Maven · Git</li><li>Healthcare · Retail</li><li>Banking & finance</li><li>Telecom · Insurance</li></ul>
+          <ul class="ticks"><li>Agile delivery</li><li>DevOps, CI/CD for integration assets</li><li>Jenkins, Maven, Git</li><li>Healthcare, retail</li><li>Banking &amp; finance</li><li>Telecom, insurance</li></ul>
         </article>
+        </div>
+        <ul class="stock" aria-label="Core technologies"><li>MuleSoft Anypoint</li><li>Mule 4</li><li>DataWeave</li><li>RAML</li><li>Anypoint Monitoring</li><li>Salesforce CRM</li><li>Salesforce Health Cloud</li><li>SAP ERP</li><li>Model Context Protocol</li><li>Claude API</li><li>Claude Code</li><li>Gemini</li><li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Jenkins</li><li>Maven</li><li>GitHub Actions</li><li>Expo</li></ul>
       </div>
-        </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="section-head reveal">
-        <span class="sec-num">03</span>
-        <h2>Featured <span class="grad">Projects</span></h2>
-        <p>Selected enterprise engagements, outcomes first.</p>
-      </div>
-      <div class="projects-grid">
-        <article class="card project-card tilt reveal">
-          <div class="proj-img"><span>PawPulz — Multi-Pet Care App</span><code>[SCREENSHOT_PLACEHOLDER]</code>
-            <div class="proj-overlay">
-              <a href="[PROJECT_1_LIVE_URL]" class="circle-btn" aria-label="Open case study"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
-              <a href="[PROJECT_1_REPO_URL]" class="circle-btn" aria-label="View architecture diagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3 3 0 003 3H14"/></svg></a>
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Expo React Native</span><span>Claude Code</span><span>LLM</span></div>
-            <h3>PawPulz — Multi-Pet Care App</h3>
-            <p>Architected an AI-assisted product end to end and built it with Claude Code, reviewing every change: a Spring Boot REST API, an Expo React Native app, React web and admin portals, and a Python AI layer in one monorepo. Integrates PostgreSQL, MongoDB and Redis, Razorpay subscriptions with idempotent webhooks, push/email/WhatsApp/SMS notifications and a multi-provider LLM chain with a rule-based fallback. Beta shipped to TestFlight and Google Play with CI/CD on GitHub Actions and Expo EAS.</p>
-            <a href="[PROJECT_1_URL]" class="link-arrow">View case study →</a>
-          </div>
-        </article>
-        <article class="card project-card tilt reveal">
-          <div class="proj-img"><span>MCP Agentic Workflow & Claude Agent Skills</span><code>[SCREENSHOT_PLACEHOLDER]</code>
-            <div class="proj-overlay">
-              <a href="[PROJECT_2_LIVE_URL]" class="circle-btn" aria-label="Open case study"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
-              <a href="[PROJECT_2_REPO_URL]" class="circle-btn" aria-label="View architecture diagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3 3 0 003 3H14"/></svg></a>
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="tags"><span>MCP</span><span>Claude</span><span>Ollama</span><span>CrewAI</span></div>
-            <h3>MCP Agentic Workflow & Claude Agent Skills</h3>
-            <p>Personal AI-integration projects: custom Claude Agent Skills and an MCP-based agentic workflow orchestrated with CrewAI over local Ollama models — exploring how agents can call enterprise systems through well-designed, governed interfaces.</p>
-            <a href="[PROJECT_2_URL]" class="link-arrow">View case study →</a>
-          </div>
-        </article>
-        <article class="card project-card tilt reveal">
-          <div class="proj-img"><span>Healthcare Real-Time Data Sync</span><code>[SCREENSHOT_PLACEHOLDER]</code>
-            <div class="proj-overlay">
-              <a href="[PROJECT_3_LIVE_URL]" class="circle-btn" aria-label="Open case study"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
-              <a href="[PROJECT_3_REPO_URL]" class="circle-btn" aria-label="View architecture diagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3 3 0 003 3H14"/></svg></a>
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="tags"><span>API-Led</span><span>Salesforce Health Cloud</span><span>MuleSoft</span></div>
-            <h3>Healthcare Real-Time Data Sync</h3>
-            <p>Architected API-led, real-time synchronization between Salesforce Health Cloud and multiple legacy systems for a healthcare client, significantly improving patient-data accuracy.</p>
-            <a href="[PROJECT_3_URL]" class="link-arrow">View case study →</a>
-          </div>
-        </article>
-        <article class="card project-card tilt reveal">
-          <div class="proj-img"><span>Salesforce ↔ SAP Hybrid Integration Platform</span><code>[SCREENSHOT_PLACEHOLDER]</code>
-            <div class="proj-overlay">
-              <a href="[PROJECT_4_LIVE_URL]" class="circle-btn" aria-label="Open case study"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
-              <a href="[PROJECT_4_REPO_URL]" class="circle-btn" aria-label="View architecture diagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v4a3 3 0 003 3H14"/></svg></a>
-            </div>
-          </div>
-          <div class="proj-body">
-            <div class="tags"><span>MuleSoft</span><span>Salesforce CRM</span><span>SAP ERP</span><span>Hybrid Cloud</span></div>
-            <h3>Salesforce ↔ SAP Hybrid Integration Platform</h3>
-            <p>Led the team that designed and delivered a MuleSoft hybrid integration platform connecting Salesforce CRM with SAP ERP for a global retailer, significantly reducing order-processing latency.</p>
-            <a href="[PROJECT_4_URL]" class="link-arrow">View case study →</a>
-          </div>
-        </article>
-      </div>
-      <div class="center reveal"><a href="[GITHUB_PROFILE_URL]" class="btn btn-ghost" target="_blank" rel="noopener">See all projects on GitHub →</a></div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-      <div class="section-head reveal">
-        <span class="sec-num">04</span>
-        <h2>Work <span class="grad">Experience</span></h2>
-        <p>18 years, from J2EE modules to enterprise integration architecture.</p>
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="head">
+          <h2>Featured projects</h2>
+        </div>
+        <div class="group">
+          <h3>Enterprise projects</h3>
+          <p class="lead">Selected enterprise engagements, outcomes first.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <h4>Salesforce and SAP Hybrid Integration Platform</h4>
+            <p>Led the team that designed and delivered a MuleSoft hybrid integration platform connecting Salesforce CRM with SAP ERP for a global retailer, significantly reducing order-processing latency.</p>
+            <ul class="tags" aria-label="Built with"><li>MuleSoft</li><li>Salesforce CRM</li><li>SAP ERP</li><li>Hybrid Cloud</li></ul>
+            <p class="links">
+              <!-- Hidden until the URLs are filled in. Replace the placeholder, then remove `hidden`. -->
+              <a href="[PROJECT_4_URL]" hidden>View case study</a>
+              <a href="[PROJECT_4_LIVE_URL]" aria-label="Open case study" hidden>Live</a>
+              <a href="[PROJECT_4_REPO_URL]" aria-label="View architecture diagram" hidden>Diagram</a>
+            </p>
+          </article>
+          <article class="project">
+            <h4>Healthcare Real-Time Data Sync</h4>
+            <p>Architected API-led, real-time synchronization between Salesforce Health Cloud and multiple legacy systems for a healthcare client, significantly improving patient-data accuracy.</p>
+            <ul class="tags" aria-label="Built with"><li>API-Led</li><li>Salesforce Health Cloud</li><li>MuleSoft</li></ul>
+            <p class="links">
+              <!-- Hidden until the URLs are filled in. Replace the placeholder, then remove `hidden`. -->
+              <a href="[PROJECT_3_URL]" hidden>View case study</a>
+              <a href="[PROJECT_3_LIVE_URL]" aria-label="Open case study" hidden>Live</a>
+              <a href="[PROJECT_3_REPO_URL]" aria-label="View architecture diagram" hidden>Diagram</a>
+            </p>
+          </article>
+        </div>
+        <div class="group group--personal">
+          <h3>Personal projects</h3>
+        </div>
+        <div class="fig personals">
+          <article class="personal">
+            <div class="personal__head">
+              <h4>PawPulz, Multi-Pet Care App</h4>
+              <ul class="tags" aria-label="Built with"><li>Java 21</li><li>Spring Boot</li><li>Expo React Native</li><li>Claude Code</li><li>LLM</li></ul>
+            </div>
+            <div class="personal__text">
+              <p>Architected an AI-assisted product end to end and built it with Claude Code, reviewing every change: a Spring Boot REST API, an Expo React Native app, React web and admin portals, and a Python AI layer in one monorepo.</p>
+              <p>Integrates PostgreSQL, MongoDB and Redis, Razorpay subscriptions with idempotent webhooks, push/email/WhatsApp/SMS notifications and a multi-provider LLM chain with a rule-based fallback. Beta shipped to TestFlight and Google Play with CI/CD on GitHub Actions and Expo EAS.</p>
+            <p class="links">
+              <!-- Hidden until the URLs are filled in. Replace the placeholder, then remove `hidden`. -->
+              <a href="[PROJECT_1_URL]" hidden>View case study</a>
+              <a href="[PROJECT_1_LIVE_URL]" aria-label="Open case study" hidden>Live</a>
+              <a href="[PROJECT_1_REPO_URL]" aria-label="View architecture diagram" hidden>Diagram</a>
+            </p>
+            </div>
+          </article>
+          <article class="personal">
+            <div class="personal__head">
+              <h4>MCP Agentic Workflow &amp; Claude Agent Skills</h4>
+              <ul class="tags" aria-label="Built with"><li>MCP</li><li>Claude</li><li>Ollama</li><li>CrewAI</li></ul>
+            </div>
+            <div class="personal__text">
+              <p>Personal AI-integration projects: custom Claude Agent Skills and an MCP-based agentic workflow orchestrated with CrewAI over local Ollama models, exploring how agents can call enterprise systems through well-designed, governed interfaces.</p>
+            <p class="links">
+              <!-- Hidden until the URLs are filled in. Replace the placeholder, then remove `hidden`. -->
+              <a href="[PROJECT_2_URL]" hidden>View case study</a>
+              <a href="[PROJECT_2_LIVE_URL]" aria-label="Open case study" hidden>Live</a>
+              <a href="[PROJECT_2_REPO_URL]" aria-label="View architecture diagram" hidden>Diagram</a>
+            </p>
+            </div>
+          </article>
+        </div>
+        <!-- Hidden until the profile URL is filled in. -->
+        <p class="links"><a href="[GITHUB_PROFILE_URL]" class="btn" target="_blank" rel="noopener" hidden>See all projects on GitHub</a></p>
       </div>
-      <div class="timeline">
-        <article class="tl-item reveal">
-          <span class="tl-dot"></span>
-          <div class="card tl-card tilt">
-            <div class="tl-meta"><span class="date-pill">Jan 2023 — Present</span><span>Full-time</span></div>
-            <h3>Technical Architect / Manager – Projects</h3>
-            <p class="company">Cognizant · Hyderabad, India</p>
+    </section>
+
+    <section class="section creed" aria-label="Design philosophy">
+      <div class="container">
+        <p class="lead">My philosophy is simple:</p>
+        <p class="creed__line">Design for reuse, build for resilience, document for the next engineer.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="head">
+          <h2>Work experience</h2>
+          <p class="lead">18 years, from J2EE modules to enterprise integration architecture.</p>
+        </div>
+        <ol class="jobs">
+        <li class="job">
+          <p class="job__when"><time datetime="2023-01">Jan 2023</time> to present<span>Full-time</span></p>
+          <div class="job__who"><h3>Technical Architect / Manager, Projects</h3><p>Cognizant, Hyderabad, India</p></div>
+          <div class="job__what">
             <p>Own integration architecture and hands-on delivery for enterprise clients in healthcare and retail, leading a cross-functional team through design, build and production support across hybrid cloud and on-premise landscapes.</p>
-            <ul>
-              <li>Significantly improved patient-data accuracy by architecting API-led, real-time synchronization between Salesforce Health Cloud and multiple legacy systems.</li>
-              <li>Significantly reduced order-processing latency by leading the team to deliver a MuleSoft hybrid integration platform connecting Salesforce CRM with SAP ERP for a global retailer.</li>
-              <li>Defined API design standards and reviewed integration solutions for alignment with enterprise architecture and security requirements.</li>
-              <li>Reduced API downtime by migrating legacy APIs to Mule 4.x and introducing automated monitoring with Anypoint Monitoring.</li>
-            </ul>
+            <ul class="ticks"><li>Significantly improved patient-data accuracy by architecting API-led, real-time synchronization between Salesforce Health Cloud and multiple legacy systems.</li><li>Significantly reduced order-processing latency by leading the team to deliver a MuleSoft hybrid integration platform connecting Salesforce CRM with SAP ERP for a global retailer.</li><li>Defined API design standards and reviewed integration solutions for alignment with enterprise architecture and security requirements.</li><li>Reduced API downtime by migrating legacy APIs to Mule 4.x and introducing automated monitoring with Anypoint Monitoring.</li></ul>
           </div>
-        </article>
-        <article class="tl-item reveal">
-          <span class="tl-dot"></span>
-          <div class="card tl-card tilt">
-            <div class="tl-meta"><span class="date-pill">Mar 2026 — Present</span><span>Side project</span></div>
-            <h3>Architect & Developer – PawPulz</h3>
-            <p class="company">Personal side project</p>
-            <p>A multi-pet care app built with AI coding agents under close supervision, with the full architecture and design set and reviewed by me.</p>
-            <ul>
-              <li>Spring Boot REST API (Java 21), Expo React Native app, React web and admin portals, and a Python AI layer in one monorepo.</li>
-              <li>Integration layer across PostgreSQL, MongoDB, Redis, Razorpay webhooks, multi-channel notifications and a multi-provider LLM chain.</li>
-              <li>Beta on TestFlight and Google Play internal testing; CI/CD on GitHub Actions and Expo EAS; backend on Render.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tl-item reveal">
-          <span class="tl-dot"></span>
-          <div class="card tl-card tilt">
-            <div class="tl-meta"><span class="date-pill">Oct 2013 — Jan 2023</span><span>Full-time</span></div>
-            <h3>Technology Lead</h3>
-            <p class="company">Infosys</p>
+        </li>
+        <li class="job">
+          <p class="job__when"><time datetime="2013-10">Oct 2013</time> to Jan 2023<span>Full-time</span></p>
+          <div class="job__who"><h3>Technology Lead</h3><p>Infosys</p></div>
+          <div class="job__what">
             <p>Module Lead for a leading global banking client, owning end-to-end delivery of integration solutions with a team of 5.</p>
-            <ul>
-              <li>Designed and built MuleSoft APIs for 6 years (4 on Mule 4, 2 on Mule 3.8), owning each from specification through production support.</li>
-              <li>Led the Mule 3.x to Mule 4.x migration of the client's existing APIs.</li>
-              <li>Built and maintained Java web applications using Spring technologies.</li>
-            </ul>
+            <ul class="ticks"><li>Designed and built MuleSoft APIs for 6 years (4 on Mule 4, 2 on Mule 3.8), owning each from specification through production support.</li><li>Led the Mule 3.x to Mule 4.x migration of the client’s existing APIs.</li><li>Built and maintained Java web applications using Spring technologies.</li></ul>
           </div>
-        </article>
-        <article class="tl-item reveal">
-          <span class="tl-dot"></span>
-          <div class="card tl-card tilt">
-            <div class="tl-meta"><span class="date-pill">Aug 2011 — Jun 2013</span><span>Full-time</span></div>
-            <h3>Associate Consultant</h3>
-            <p class="company">Siemens Information Systems Ltd.</p>
+        </li>
+        <li class="job">
+          <p class="job__when"><time datetime="2011-08">Aug 2011</time> to Jun 2013<span>Full-time</span></p>
+          <div class="job__who"><h3>Associate Consultant</h3><p>Siemens Information Systems Ltd.</p></div>
+          <div class="job__what">
             <p>Developed provisioning workflows for a leading telecom client on a custom Activation Manager platform.</p>
           </div>
-        </article>
-        <article class="tl-item reveal">
-          <span class="tl-dot"></span>
-          <div class="card tl-card tilt">
-            <div class="tl-meta"><span class="date-pill">Mar 2011 — Aug 2011</span><span>Full-time</span></div>
-            <h3>Consultant – Application Development</h3>
-            <p class="company">CSC</p>
+        </li>
+        <li class="job">
+          <p class="job__when"><time datetime="2011-03">Mar 2011</time> to Aug 2011<span>Full-time</span></p>
+          <div class="job__who"><h3>Consultant, Application Development</h3><p>CSC</p></div>
+          <div class="job__what">
             <p>Developed and maintained JSP/J2EE web applications for a major insurance client.</p>
           </div>
-        </article>
-        <article class="tl-item reveal">
-          <span class="tl-dot"></span>
-          <div class="card tl-card tilt">
-            <div class="tl-meta"><span class="date-pill">Nov 2007 — Feb 2011</span><span>Full-time</span></div>
-            <h3>Associate – Projects</h3>
-            <p class="company">Cognizant</p>
+        </li>
+        <li class="job">
+          <p class="job__when"><time datetime="2007-11">Nov 2007</time> to Feb 2011<span>Full-time</span></p>
+          <div class="job__who"><h3>Associate, Projects</h3><p>Cognizant</p></div>
+          <div class="job__what">
             <p>Java/J2EE application development and support for enterprise clients.</p>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section class="section" id="certs">
-      <div class="section-head reveal">
-        <span class="sec-num">05</span>
-        <h2>Certifications &amp; <span class="grad">Education</span></h2>
-        <p>Integration architecture credentials, plus a 2026 deep-dive into AI and agentic development.</p>
-      </div>
-      <h3 class="cert-group reveal">Architecture, Integration &amp; Java</h3>
-      <div class="certs-grid">
-        <article class="card cert-card tilt reveal"><div class="badge">MCIA</div><h3>MuleSoft Certified Integration Architect</h3><p>Level 1 · MuleSoft</p><code>Apr 2024 · Active</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">MCD</div><h3>MuleSoft Certified Developer</h3><p>Level 1 · MuleSoft</p><code>May 2022 · Active</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">SCWCD</div><h3>Sun Certified Web Component Developer</h3><p>Sun Microsystems</p><code>Mar 2010</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">SCJP</div><h3>Sun Certified Java Programmer</h3><p>Sun Microsystems</p><code>Feb 2009</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">EDU</div><h3>B.Tech., Metallurgy</h3><p>Jawaharlal Nehru Technological University</p><code>2003 — 2007</code></article>
-      </div>
-      <h3 class="cert-group reveal">AI &amp; Agentic Development</h3>
-      <div class="certs-grid certs-ai">
-        <article class="card cert-card cert-featured tilt reveal"><div class="badge">CCA</div><h3>Claude Certified Architect – Foundations</h3><p>Anthropic</p><code>Nov 2026 · Active</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">MCP</div><h3>Introduction to Model Context Protocol</h3><p>Anthropic</p><code>Aug 2026</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">MCP+</div><h3>Model Context Protocol: Advanced Topics</h3><p>Anthropic</p><code>Aug 2026</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">API</div><h3>Building with the Claude API</h3><p>Anthropic</p><code>Aug 2026</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">CC</div><h3>Claude Code in Action</h3><p>Anthropic</p><code>Aug 2026</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">SUB</div><h3>Introduction to Subagents</h3><p>Anthropic</p><code>Aug 2026</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">GEM</div><h3>Build with Gemini</h3><p>Google</p><code>Sep 2026</code></article>
-        <article class="card cert-card tilt reveal"><div class="badge">AI/ML</div><h3>AI &amp; Machine Learning Mastery</h3><p>Workshop · BITS Pilani Hyderabad</p><code>Apr 2025 · World Technocon</code></article>
-      </div>
-      <p class="cert-note reveal">Credential IDs for every certificate are on <a href="https://www.linkedin.com/in/pavan-banala/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-      <div class="section-head reveal">
-        <span class="sec-num">06</span>
-        <h2>Let's <span class="grad">Connect</span></h2>
-        <p>Have an integration challenge? Let's talk architecture.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <h3>Get in touch</h3>
-          <p>Whether it's an integration strategy, an API-led platform, a Mule 4 migration, or bringing AI agents into your enterprise landscape with MCP — I'm always happy to talk architecture.</p>
-          <ul class="methods">
-            <li><span class="m-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:pavan@onepavan.com">pavan@onepavan.com</a></div></li>
-            <li><span class="m-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Location</small><span>Hyderabad, India</span></div></li>
-          </ul>
-          <div class="socials">
-            <a href="[GITHUB_URL]" class="social" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
-            <a href="https://www.linkedin.com/in/pavan-banala/" class="social" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a>
-            <a href="[TWITTER_URL]" class="social" aria-label="Twitter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
-            <a href="[STACKOVERFLOW_URL]" class="social" aria-label="Stack Overflow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 15v5h13v-5M8 17h7M8.5 13.5l7 1.3M9.5 10l6.4 3M11.5 6.5l5.3 4.5M15 3.5l4 5.5"/></svg></a>
+        </li>
+        </ol>
+        <h3 class="jobs-side">Personal side project</h3>
+        <div class="job">
+          <p class="job__when"><time datetime="2026-03">Mar 2026</time> to present</p>
+          <div class="job__who"><h4>Architect &amp; Developer, PawPulz</h4></div>
+          <div class="job__what">
+            <p>A multi-pet care app built with AI coding agents under close supervision, with the full architecture and design set and reviewed by me.</p>
+            <ul class="ticks"><li>Spring Boot REST API (Java 21), Expo React Native app, React web and admin portals, and a Python AI layer in one monorepo.</li><li>Integration layer across PostgreSQL, MongoDB, Redis, Razorpay webhooks, multi-channel notifications and a multi-provider LLM chain.</li><li>Beta on TestFlight and Google Play internal testing; CI/CD on GitHub Actions and Expo EAS; backend on Render.</li></ul>
           </div>
         </div>
-        <form class="card contact-form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+      </div>
+    </section>
+
+    <section class="section band" id="certs">
+      <div class="container">
+        <div class="head head--split">
+          <h2>Certifications &amp; education</h2>
+          <p class="lead">Integration architecture credentials, plus a 2026 deep-dive into AI and agentic development.</p>
+        </div>
+        <table class="register">
+          <caption>AI &amp; Agentic Development</caption>
+          <thead><tr><th scope="col">Title</th><th scope="col">Issued by</th><th scope="col">Date</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Certified Architect, Foundations (CCA)</th><td>Anthropic</td><td class="when">Nov 2026, active</td></tr>
+            <tr><th scope="row">Introduction to Model Context Protocol</th><td>Anthropic</td><td class="when">Aug 2026</td></tr>
+            <tr><th scope="row">Model Context Protocol: Advanced Topics</th><td>Anthropic</td><td class="when">Aug 2026</td></tr>
+            <tr><th scope="row">Building with the Claude API</th><td>Anthropic</td><td class="when">Aug 2026</td></tr>
+            <tr><th scope="row">Claude Code in Action</th><td>Anthropic</td><td class="when">Aug 2026</td></tr>
+            <tr><th scope="row">Introduction to Subagents</th><td>Anthropic</td><td class="when">Aug 2026</td></tr>
+            <tr><th scope="row">Build with Gemini</th><td>Google</td><td class="when">Sep 2026</td></tr>
+            <tr><th scope="row">AI &amp; Machine Learning Mastery</th><td>Workshop, BITS Pilani Hyderabad, World Technocon</td><td class="when">Apr 2025</td></tr>
+          </tbody>
+        </table>
+        <table class="register">
+          <caption>Architecture, Integration &amp; Java</caption>
+          <thead><tr><th scope="col">Title</th><th scope="col">Issued by</th><th scope="col">Date</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MuleSoft Certified Integration Architect (MCIA)</th><td>MuleSoft, Level 1</td><td class="when">Apr 2024, active</td></tr>
+            <tr><th scope="row">MuleSoft Certified Developer (MCD)</th><td>MuleSoft, Level 1</td><td class="when">May 2022, active</td></tr>
+            <tr><th scope="row">Sun Certified Web Component Developer (SCWCD)</th><td>Sun Microsystems</td><td class="when">Mar 2010</td></tr>
+            <tr><th scope="row">Sun Certified Java Programmer (SCJP)</th><td>Sun Microsystems</td><td class="when">Feb 2009</td></tr>
+            <tr><th scope="row">B.Tech., Metallurgy</th><td>Jawaharlal Nehru Technological University</td><td class="when">2003 to 2007</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Credential IDs for every certificate are on <a href="https://www.linkedin.com/in/pavan-banala/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div class="contact__text">
+          <h2>Let’s connect</h2>
+          <p class="lead">Have an integration challenge? Let’s talk architecture.</p>
+          <p>Whether it’s an integration strategy, an API-led platform, a Mule 4 migration, or bringing AI agents into your enterprise landscape with MCP, I’m always happy to talk architecture.</p>
+          <dl class="reach">
+            <div><dt>Email</dt><dd><a href="mailto:pavan@onepavan.com">pavan@onepavan.com</a></dd></div>
+            <div><dt>Location</dt><dd>Hyderabad, India</dd></div>
+            <div><dt>Profile</dt><dd><a href="https://www.linkedin.com/in/pavan-banala/" target="_blank" rel="noopener">LinkedIn</a>
+              <!-- Hidden until the URLs are filled in. -->
+              <a href="[GITHUB_URL]" target="_blank" rel="noopener" hidden>GitHub</a>
+              <a href="[TWITTER_URL]" target="_blank" rel="noopener" hidden>Twitter</a>
+              <a href="[STACKOVERFLOW_URL]" target="_blank" rel="noopener" hidden>Stack Overflow</a></dd></div>
+          </dl>
+        </div>
+        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
           <input type="hidden" name="form-name" value="contact">
           <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="row">
@@ -396,7 +364,7 @@
           </div>
           <label>Subject<input type="text" name="subject" required placeholder="Integration project, role, ..."></label>
           <label>Message<textarea name="message" rows="5" required placeholder="Tell me about your project..."></textarea></label>
-          <button type="submit" class="btn btn-primary">Send Message</button>
+          <button type="submit" class="btn btn--primary">Send Message</button>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -404,44 +372,33 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-grid">
+    <div class="container footer__in">
       <div>
-        <a href="#home" class="logo"><span class="br">&lt;</span><span class="logo-name">OnePavan</span> <span class="br">/&gt;</span></a>
+        <a href="#home" class="logo" aria-label="OnePavan, back to top"><span aria-hidden="true">&lt;</span>OnePavan<span aria-hidden="true">/&gt;</span></a>
         <p>Connecting enterprise systems, one API at a time.</p>
       </div>
-      <div>
-        <h4>Navigate</h4>
+      <nav class="footer__links" aria-label="Footer">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <a href="[GITHUB_URL]" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/pavan-banala/" target="_blank" rel="noopener">LinkedIn</a><a href="[TWITTER_URL]" target="_blank" rel="noopener">Twitter</a><a href="[STACKOVERFLOW_URL]" target="_blank" rel="noopener">Stack Overflow</a><a href="mailto:pavan@onepavan.com">Email</a>
-      </div>
-      <div>
-        <h4>Built With</h4>
-        <p>HTML · CSS · JavaScript · PWA</p>
-        <button class="btn btn-ghost btn-sm" id="install-btn" hidden>Install App</button>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© <span id="year"></span> Pavan Kumar Banala. Crafted with care.</p>
-      <a href="#home" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+        <a href="https://www.linkedin.com/in/pavan-banala/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:pavan@onepavan.com">Email</a>
+        <!-- Hidden until the URLs are filled in. -->
+        <a href="[GITHUB_URL]" target="_blank" rel="noopener" hidden>GitHub</a><a href="[TWITTER_URL]" target="_blank" rel="noopener" hidden>Twitter</a><a href="[STACKOVERFLOW_URL]" target="_blank" rel="noopener" hidden>Stack Overflow</a>
+      </nav>
+      <p class="footer__end">© <span id="year">2027</span> Pavan Kumar Banala. Crafted with care in HTML, CSS and JavaScript, as a PWA.</p>
+      <button type="button" class="btn" id="install-btn" hidden>Install app</button>
     </div>
   </footer>
 
-  <!-- Command palette -->
   <dialog class="cmdk" id="cmdk" aria-label="Command menu">
     <div class="cmdk-box">
-      <div class="cmdk-search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="cmdk-input" type="text" placeholder="Jump to a section or run an action…" autocomplete="off" spellcheck="false" aria-controls="cmdk-list" aria-label="Search commands">
-      </div>
-      <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
-      <p class="cmdk-hint"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> select · <kbd>esc</kbd> close</p>
+      <input id="cmdk-input" type="text" role="combobox" placeholder="Jump to a section or run an action…" autocomplete="off" spellcheck="false" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search commands">
+      <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Commands"></ul>
+      <p class="cmdk-hint"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span> <span><kbd>↵</kbd> select</span> <span><kbd>esc</kbd> close</span></p>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="vendor/hairline-kernel.js?v=5" defer></script>
+  <script src="figure.js?v=5" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

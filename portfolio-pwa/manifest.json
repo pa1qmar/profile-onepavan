@@ -1,13 +1,13 @@
 {
-  "name": "Pavan Kumar Banala · Integration & Solution Architect",
+  "name": "Pavan Kumar Banala, Integration & Solution Architect",
   "short_name": "OnePavan",
-  "description": "Portfolio of Pavan Kumar Banala — Integration & Solution Architect with 18+ years of enterprise delivery, 9+ on MuleSoft, and applied AI integration with MCP and the Claude API.",
+  "description": "Portfolio of Pavan Kumar Banala, Integration & Solution Architect with 18+ years of enterprise delivery, 9+ on MuleSoft, and applied AI integration with MCP and the Claude API.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0a0a0f",
-  "theme_color": "#0a0a0f",
+  "background_color": "#0d3970",
+  "theme_color": "#0d3970",
   "lang": "en",
   "categories": [
     "business",
